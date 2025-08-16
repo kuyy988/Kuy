@@ -1,0 +1,46 @@
+-- ======= ฟังก์ชันทำปุ่มกดครั้งเดียว =======
+local function makeButton(name, callback)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, -24, 0, 38)
+    btn.Text = name
+    btn.Font = Enum.Font.GothamBold
+    btn.TextSize = 14
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.BackgroundColor3 = Color3.fromRGB(80, 0, 0)
+    btn.Parent = Body
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 12)
+    local st = Instance.new("UIStroke", btn)
+    st.Color = Color3.fromRGB(255, 40, 40)
+    st.Thickness = 1
+
+    btn.MouseButton1Click:Connect(function()
+        if callback then
+            task.spawn(callback)
+        end
+    end)
+end
+
+-- ======= เพิ่มตัวแปรเก็บตำแหน่งฐาน =======
+local SavedBase = nil
+
+-- ======= ฟังก์ชันเซฟและวาร์ป =======
+local function saveBase()
+    if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+        SavedBase = LocalPlayer.Character.HumanoidRootPart.CFrame
+        warn("📌 ฐานถูกบันทึกแล้ว")
+    end
+end
+
+local function teleportBase()
+    if SavedBase and LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+        LocalPlayer.Character.HumanoidRootPart.CFrame = SavedBase
+        warn("⚡ วาร์ปกลับฐานแล้ว")
+    else
+        warn("❌ ยังไม่มีการบันทึกฐาน")
+    end
+end
+
+-- ======= เพิ่มปุ่มในเมนู =======
+makeSection("BASE SYSTEM")
+makeButton("📍 Save Base", saveBase)
+makeButton("⚡ Teleport to Base", teleportBase)
